@@ -2,6 +2,8 @@
 // LeetCode Crash Course — App Logic
 // ═══════════════════════════════════════════════
 
+import { TOPICS, NAV_GROUPS } from './data/index.js';
+
 const STORAGE_KEY = 'lcc-solved';
 const THEME_KEY = 'lcc-theme';
 
@@ -52,7 +54,7 @@ function renderMethodCard(method, topicId, idx) {
   const hasSnippet = !!method.snippet;
   const snippetId = `snippet-${topicId}-${idx}`;
 
-  let html = `<div class="method-card${hasSnippet ? ' has-snippet' : ''}" ${hasSnippet ? `onclick="toggleSnippet('${snippetId}')"` : ''}>`;
+  let html = `<div class="method-card${hasSnippet ? ' has-snippet' : ''}" ${hasSnippet ? `data-snippet="${snippetId}"` : ''}>`;
   html += `<div class="method-name">${esc(method.name)}</div>`;
   html += `<div class="method-desc">${method.desc}</div>`;
   if (method.complexity) {
@@ -111,10 +113,10 @@ function renderTopic(topic) {
       <div class="question-text">${topic.question.text}</div>
       <div class="example-box">${topic.question.example}</div>
       <div class="btn-row">
-        <button class="reveal-btn" onclick="toggleSolution('${topic.id}')">
+        <button class="reveal-btn" data-solution="${topic.id}">
           <span>▶</span> çözümü göster
         </button>
-        <button class="solved-btn ${isSolved ? 'checked' : ''}" id="solved-${topic.id}" onclick="toggleSolved('${topic.id}')">
+        <button class="solved-btn ${isSolved ? 'checked' : ''}" id="solved-${topic.id}" data-solved="${topic.id}">
           ${isSolved ? '✓ çözüldü' : '○ çözdüm'}
         </button>
       </div>
@@ -198,17 +200,25 @@ function init() {
   const nav = document.getElementById('nav');
   const topics = document.getElementById('topics');
 
-  TOPICS.forEach(topic => {
-    // Create nav button
-    const btn = document.createElement('button');
-    btn.className = 'nav-btn';
-    btn.dataset.id = topic.id;
-    btn.innerHTML = `<span class="nav-icon">${topic.icon || ''}</span>${topic.label}`;
-    btn.onclick = () => setActive(topic.id);
-    nav.appendChild(btn);
+  NAV_GROUPS.forEach(group => {
+    // Group separator in nav
+    const sep = document.createElement('div');
+    sep.className = 'nav-separator';
+    sep.textContent = group.label;
+    nav.appendChild(sep);
 
-    // Render topic content
-    topics.innerHTML += renderTopic(topic);
+    group.topics.forEach(topic => {
+      // Create nav button
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn';
+      btn.dataset.id = topic.id;
+      btn.innerHTML = `<span class="nav-icon">${topic.icon || ''}</span>${topic.label}`;
+      btn.onclick = () => setActive(topic.id);
+      nav.appendChild(btn);
+
+      // Render topic content
+      topics.innerHTML += renderTopic(topic);
+    });
   });
 
   // Set first topic active
@@ -217,5 +227,20 @@ function init() {
   initKeyboard();
 }
 
+// ── Event Delegation — tüm tıklamalar buradan yönetilir ──
+document.addEventListener('click', (e) => {
+  const card = e.target.closest('[data-snippet]');
+  if (card) { toggleSnippet(card.dataset.snippet); return; }
+
+  const solBtn = e.target.closest('[data-solution]');
+  if (solBtn) { toggleSolution(solBtn.dataset.solution); return; }
+
+  const solvedBtn = e.target.closest('[data-solved]');
+  if (solvedBtn) { toggleSolved(solvedBtn.dataset.solved); return; }
+});
+
 // Run when DOM ready
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+  init();
+});
