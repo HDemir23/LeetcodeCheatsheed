@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode Crash Course — Hakan Edition v2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="title">LeetCode <span class="title-accent">Crash Course</span></h1>
+        <p class="subtitle">JS methods + patterns + pratik sorular — hakan edition</p>
+      </div>
+      <div class="header-controls">
+        <div class="progress-wrap">
+          <span id="progressLabel">0/7 solved</span>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Tema değiştir">☀</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav"></nav>
+
+    <!-- Topic Content -->
+    <main id="topics"></main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      ← → ok tuşları ile topic değiştir &nbsp;·&nbsp; kartlara tıkla snippet'leri gör
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
