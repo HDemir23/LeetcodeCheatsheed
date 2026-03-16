@@ -3,9 +3,11 @@
 // ═══════════════════════════════════════════════
 
 import { TOPICS, NAV_GROUPS } from './data/index.js';
+import { TRANSLATIONS, NAV_GROUP_KEYS } from './data/translations.js';
 
 const STORAGE_KEY = 'lcc-solved';
 const THEME_KEY = 'lcc-theme';
+const LANG_KEY = 'lcc-lang';
 
 // ── State ──
 let solved = {};
@@ -32,6 +34,64 @@ function updateThemeIcon(theme) {
   if (btn) btn.textContent = theme === 'dark' ? '☀' : '☾';
 }
 
+// ── Language ──
+let currentLang = 'tr';
+
+function initLanguage() {
+  const saved = localStorage.getItem(LANG_KEY);
+  currentLang = saved || 'tr';
+  document.documentElement.lang = currentLang;
+  updateLangButton();
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'tr' ? 'en' : 'tr';
+  localStorage.setItem(LANG_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+  updateLangButton();
+  reRenderUI();
+}
+
+function updateLangButton() {
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = currentLang.toUpperCase();
+}
+
+function t(path) {
+  const keys = path.split('.');
+  let val = TRANSLATIONS[currentLang];
+  for (const key of keys) {
+    val = val?.[key];
+  }
+  return val || path;
+}
+
+function localize(obj) {
+  if (typeof obj === 'string') return obj;
+  if (obj && typeof obj === 'object' && (obj.tr || obj.en)) {
+    return obj[currentLang] || obj.tr || obj.en || '';
+  }
+  return obj;
+}
+
+function localizeGroup(group) {
+  return {
+    label: localize(group.label),
+    methods: group.methods.map(m => ({
+      ...m,
+      desc: localize(m.desc)
+    }))
+  };
+}
+
+function localizeQuestion(q) {
+  return {
+    ...q,
+    text: localize(q.text),
+    example: localize(q.example)
+  };
+}
+
 // ── Progress ──
 function updateProgress() {
   const total = TOPICS.length;
@@ -41,7 +101,7 @@ function updateProgress() {
   const fill = document.getElementById('progressFill');
   const label = document.getElementById('progressLabel');
   if (fill) fill.style.width = pct + '%';
-  if (label) label.textContent = `${done}/${total} solved`;
+  if (label) label.textContent = `${done}/${total} ${t('ui.solved')}`;
 }
 
 // ── Escape HTML ──
@@ -74,8 +134,10 @@ function renderTopic(topic) {
   const diffLabel = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }[topic.question.difficulty];
   const isSolved = !!solved[topic.id];
 
+  const localizedGroups = topic.groups.map(localizeGroup);
+  
   let methodIdx = 0;
-  const groupsHtml = topic.groups.map(group => {
+  const groupsHtml = localizedGroups.map(group => {
     const cardsHtml = group.methods.map(m => {
       const card = renderMethodCard(m, topic.id, methodIdx);
       methodIdx++;
@@ -88,40 +150,47 @@ function renderTopic(topic) {
     </div>`;
   }).join('');
 
+  const showSolution = t('ui.show_solution');
+  const hideSolution = t('ui.hide_solution');
+  const solvedBtn = t('ui.solved_btn');
+  const solvedDone = t('ui.solved_done');
+  
+  const localizedQuestion = localizeQuestion(topic.question);
+
   return `
 <div class="topic" id="topic-${topic.id}">
   <div class="topic-header">
     <span class="topic-title">${topic.label}</span>
-    <span class="topic-tag">${topic.tag}</span>
+    <span class="topic-tag">${localize(topic.tag)}</span>
   </div>
 
-  <div class="topic-intro">${topic.intro}</div>
+  <div class="topic-intro">${localize(topic.intro)}</div>
 
-  <div class="section-label">metodlar</div>
+  <div class="section-label">${t('ui.methods')}</div>
   ${groupsHtml}
 
-  <div class="section-label">pattern örneği</div>
+  <div class="section-label">${t('ui.pattern_example')}</div>
   <div class="code-block">${esc(topic.code)}</div>
 
-  <div class="section-label">pratik soru</div>
+  <div class="section-label">${t('ui.practice_question')}</div>
   <div class="question-card">
     <div class="question-header">
       <span class="question-title">${topic.question.title}</span>
       <span class="diff-badge ${diffClass}">${diffLabel}</span>
     </div>
     <div class="question-body">
-      <div class="question-text">${topic.question.text}</div>
-      <div class="example-box">${topic.question.example}</div>
+      <div class="question-text">${localizedQuestion.text}</div>
+      <div class="example-box">${localizedQuestion.example}</div>
       <div class="btn-row">
         <button class="reveal-btn" data-solution="${topic.id}">
-          <span>▶</span> çözümü göster
+          <span>▶</span> ${showSolution}
         </button>
         <button class="solved-btn ${isSolved ? 'checked' : ''}" id="solved-${topic.id}" data-solved="${topic.id}">
-          ${isSolved ? '✓ çözüldü' : '○ çözdüm'}
+          ${isSolved ? '✓ ' + solvedDone : '○ ' + solvedBtn}
         </button>
       </div>
       <div class="solution" id="sol-${topic.id}">
-        <span class="hint-tag">💡 hint: ${topic.question.hint}</span>
+        <span class="hint-tag">💡 ${t('ui.hint')}: ${topic.question.hint}</span>
         <div class="code-block">${esc(topic.question.solution)}</div>
       </div>
     </div>
@@ -143,7 +212,7 @@ function toggleSolution(id) {
   sol.classList.toggle('visible');
   if (btn) {
     const isOpen = sol.classList.contains('visible');
-    btn.innerHTML = isOpen ? '<span>▼</span> çözümü gizle' : '<span>▶</span> çözümü göster';
+    btn.innerHTML = isOpen ? `<span>▼</span> ${t('ui.hide_solution')}` : `<span>▶</span> ${t('ui.show_solution')}`;
   }
 }
 
@@ -154,7 +223,7 @@ function toggleSolved(id) {
   const btn = document.getElementById('solved-' + id);
   if (btn) {
     btn.classList.toggle('checked', solved[id]);
-    btn.textContent = solved[id] ? '✓ çözüldü' : '○ çözdüm';
+    btn.textContent = solved[id] ? '✓ ' + t('ui.solved_done') : '○ ' + t('ui.solved_btn');
   }
   updateProgress();
 }
@@ -196,19 +265,20 @@ function initKeyboard() {
 // ── Init ──
 function init() {
   initTheme();
+  initLanguage();
 
   const nav = document.getElementById('nav');
   const topics = document.getElementById('topics');
 
-  NAV_GROUPS.forEach(group => {
-    // Group separator in nav
+  NAV_GROUPS.forEach((group, groupIdx) => {
+    const groupKey = NAV_GROUP_KEYS[groupIdx]?.key || group.label.toLowerCase().replace(/[^a-z]/g, '_');
     const sep = document.createElement('div');
     sep.className = 'nav-separator';
-    sep.textContent = group.label;
+    sep.textContent = t('nav_groups.' + groupKey) || group.label;
+    sep.dataset.navGroup = groupKey;
     nav.appendChild(sep);
 
     group.topics.forEach(topic => {
-      // Create nav button
       const btn = document.createElement('button');
       btn.className = 'nav-btn';
       btn.dataset.id = topic.id;
@@ -216,15 +286,51 @@ function init() {
       btn.onclick = () => setActive(topic.id);
       nav.appendChild(btn);
 
-      // Render topic content
       topics.innerHTML += renderTopic(topic);
     });
   });
 
-  // Set first topic active
   setActive(TOPICS[0].id);
   updateProgress();
   initKeyboard();
+  updateFooter();
+}
+
+function reRenderUI() {
+  const nav = document.getElementById('nav');
+  const topics = document.getElementById('topics');
+  
+  nav.innerHTML = '';
+  topics.innerHTML = '';
+
+  NAV_GROUPS.forEach((group, groupIdx) => {
+    const groupKey = NAV_GROUP_KEYS[groupIdx]?.key || group.label.toLowerCase().replace(/[^a-z]/g, '_');
+    const sep = document.createElement('div');
+    sep.className = 'nav-separator';
+    sep.textContent = t('nav_groups.' + groupKey) || group.label;
+    sep.dataset.navGroup = groupKey;
+    nav.appendChild(sep);
+
+    group.topics.forEach(topic => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn';
+      btn.dataset.id = topic.id;
+      btn.innerHTML = `<span class="nav-icon">${topic.icon || ''}</span>${topic.label}`;
+      btn.onclick = () => setActive(topic.id);
+      nav.appendChild(btn);
+
+      topics.innerHTML += renderTopic(topic);
+    });
+  });
+
+  setActive(TOPICS[0].id);
+  updateProgress();
+  updateFooter();
+}
+
+function updateFooter() {
+  const footer = document.querySelector('.footer');
+  if (footer) footer.innerHTML = t('ui.footer');
 }
 
 // ── Event Delegation — tüm tıklamalar buradan yönetilir ──
@@ -242,5 +348,6 @@ document.addEventListener('click', (e) => {
 // Run when DOM ready
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('langToggle')?.addEventListener('click', toggleLanguage);
   init();
 });

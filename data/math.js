@@ -1,6 +1,6 @@
 export default {
-  id: "math", label: "Math", tag: "sayı / bit / modular", icon: "∑",
-  intro: `JS'te Math objesi tüm matematiksel işlemlerin merkezi. LeetCode'da sayı teorisi, bit manipülasyonu ve modular aritmetik sık karşılaşılan konulardır.
+  id: "math", label: "Math", tag: { tr: "sayı / bit / modular", en: "number / bit / modular" }, icon: "∑",
+  intro: { tr: `JS'te Math objesi tüm matematiksel işlemlerin merkezi. LeetCode'da sayı teorisi, bit manipülasyonu ve modular aritmetik sık karşılaşılan konulardır.
 
 <b>Yuvarlama tuzağı:</b> <code>Math.round(-2.5)</code> → -2 (bankacı yuvarlama değil, "round half up"). <code>Math.floor</code> her zaman aşağı, <code>Math.trunc</code> sıfıra doğru keser — negatif sayılarda fark var: <code>Math.floor(-1.5)</code> = -2, <code>Math.trunc(-1.5)</code> = -1.
 
@@ -9,110 +9,106 @@ export default {
 <b>Modular aritmetik:</b> Büyük sayılarda overflow önlemek için <code>(a * b) % mod</code> yerine <code>((a % mod) * (b % mod)) % mod</code> kullan. JS'te negatif modulo: <code>-7 % 3</code> = -1 (matematiksel değil!) → <code>((n % m) + m) % m</code> ile düzelt.
 
 <b>Number sınırları:</b> <code>Number.MAX_SAFE_INTEGER</code> = 2^53-1. Daha büyük sayılar için <code>BigInt</code> kullan.`,
+    en: `The Math object in JS is the hub for all mathematical operations. Number theory, bit manipulation, and modular arithmetic are common topics in LeetCode.
+
+<b>Rounding pitfall:</b> <code>Math.round(-2.5)</code> → -2 (not banker's rounding, "round half up"). <code>Math.floor</code> always rounds down, <code>Math.trunc</code> truncates toward zero — difference with negatives: <code>Math.floor(-1.5)</code> = -2, <code>Math.trunc(-1.5)</code> = -1.
+
+<b>Bit manipulation:</b> JS bitwise operators convert numbers to 32-bit signed integers — be careful with large numbers. XOR (<code>^</code>) finds "the single remaining element". AND (<code>&</code>) for even/odd check. Shift (<code>>></code>) for fast division.
+
+<b>Modular arithmetic:</b> To prevent overflow with large numbers, use <code>((a % mod) * (b % mod)) % mod</code> instead of <code>(a * b) % mod</code>. JS negative modulo: <code>-7 % 3</code> = -1 (not mathematical!) → fix with <code>((n % m) + m) % m</code>.
+
+<b>Number limits:</b> <code>Number.MAX_SAFE_INTEGER</code> = 2^53-1. Use <code>BigInt</code> for larger numbers.`
+  },
   groups: [
-    { label: "yuvarlama", methods: [
-      { name: "Math.floor(x)", desc: "Aşağı yuvarla (−∞ yönü)", complexity: "O(1)", snippet: "Math.floor(4.9);  //  4\nMath.floor(-4.1); // -5  ← dikkat!\nMath.floor(-4.9); // -5" },
-      { name: "Math.ceil(x)", desc: "Yukarı yuvarla (+∞ yönü)", complexity: "O(1)", snippet: "Math.ceil(4.1);  //  5\nMath.ceil(-4.9); // -4  ← dikkat!" },
-      { name: "Math.round(x)", desc: ".5 ve üstü yukarı yuvarla", complexity: "O(1)", snippet: "Math.round(4.5);  //  5\nMath.round(-4.5); // -4  ← sıfıra doğru!" },
-      { name: "Math.trunc(x)", desc: "Ondalık kısmı at (sıfıra doğru kes)", complexity: "O(1)", snippet: "Math.trunc(4.9);  //  4\nMath.trunc(-4.9); // -4  ← floor'dan farklı!\n// ~~x de aynı işi yapar (32-bit için)" },
-      { name: "~~x", desc: "Hızlı trunc (bitwise, 32-bit safe)", complexity: "O(1)", snippet: "~~4.9;   //  4\n~~-4.9;  // -4\n// ⚠️ |x| > 2^31 ise yanlış sonuç!" },
-      { name: "x | 0", desc: "Hızlı trunc (alternatif)", complexity: "O(1)", snippet: "4.9 | 0;   //  4\n-4.9 | 0;  // -4" },
-      { name: "x.toFixed(n)", desc: "n ondalık basamağa yuvarla (string döner!)", complexity: "O(1)", snippet: "(3.14159).toFixed(2); // '3.14' — STRING!\nparseFloat((3.14159).toFixed(2)); // 3.14" },
-      { name: "x.toPrecision(n)", desc: "n anlamlı basamak (string döner)", complexity: "O(1)", snippet: "(123.456).toPrecision(5); // '123.46'" },
+    { label: { tr: "yuvarlama", en: "rounding" }, methods: [
+      { name: "Math.floor(x)", desc: { tr: "Aşağı yuvarla (−∞ yönü)", en: "Round down (toward −∞)" }, complexity: "O(1)", snippet: "Math.floor(4.9);  //  4\nMath.floor(-4.1); // -5  ← dikkat!\nMath.floor(-4.9); // -5" },
+      { name: "Math.ceil(x)", desc: { tr: "Yukarı yuvarla (+∞ yönü)", en: "Round up (toward +∞)" }, complexity: "O(1)", snippet: "Math.ceil(4.1);  //  5\nMath.ceil(-4.9); // -4  ← dikkat!" },
+      { name: "Math.round(x)", desc: { tr: ".5 ve üstü yukarı yuvarla", en: "Round .5 and above up" }, complexity: "O(1)", snippet: "Math.round(4.5);  //  5\nMath.round(-4.5); // -4  ← sıfıra doğru!" },
+      { name: "Math.trunc(x)", desc: { tr: "Ondalık kısmı at (sıfıra doğru kes)", en: "Truncate decimal (toward zero)" }, complexity: "O(1)", snippet: "Math.trunc(4.9);  //  4\nMath.trunc(-4.9); // -4  ← floor'dan farklı!\n// ~~x de aynı işi yapar (32-bit için)" },
+      { name: "~~x", desc: { tr: "Hızlı trunc (bitwise, 32-bit safe)", en: "Fast trunc (bitwise, 32-bit safe)" }, complexity: "O(1)", snippet: "~~4.9;   //  4\n~~-4.9;  // -4\n// ⚠️ |x| > 2^31 ise yanlış sonuç!" },
+      { name: "x | 0", desc: { tr: "Hızlı trunc (alternatif)", en: "Fast trunc (alternative)" }, complexity: "O(1)", snippet: "4.9 | 0;   //  4\n-4.9 | 0;  // -4" },
+      { name: "x.toFixed(n)", desc: { tr: "n ondalık basamağa yuvarla (string döner!)", en: "Round to n decimals (returns string!)" }, complexity: "O(1)", snippet: "(3.14159).toFixed(2); // '3.14' — STRING!\nparseFloat((3.14159).toFixed(2)); // 3.14" },
+      { name: "x.toPrecision(n)", desc: { tr: "n anlamlı basamak (string döner)", en: "n significant digits (returns string)" }, complexity: "O(1)", snippet: "(123.456).toPrecision(5); // '123.46'" },
     ]},
-    { label: "min / max / abs", methods: [
-      { name: "Math.max(a, b, ...)", desc: "En büyük değer", complexity: "O(n)", snippet: "Math.max(1, 5, 3);      // 5\nMath.max(...arr);        // spread ile array\n// ⚠️ Büyük array'de spread stack overflow!\n// Güvenli: arr.reduce((a,b) => Math.max(a,b))" },
-      { name: "Math.min(a, b, ...)", desc: "En küçük değer", complexity: "O(n)", snippet: "Math.min(1, 5, 3);   // 1\nMath.min(...arr);     // spread ile\n// Sonsuz başlangıç: let min = Infinity;" },
-      { name: "Math.abs(x)", desc: "Mutlak değer", complexity: "O(1)", snippet: "Math.abs(-5);  // 5\nMath.abs(5);   // 5\n// İki sayı arası fark: Math.abs(a - b)" },
-      { name: "Math.sign(x)", desc: "-1 / 0 / 1 döner", complexity: "O(1)", snippet: "Math.sign(-7); // -1\nMath.sign(0);  //  0\nMath.sign(5);  //  1\n// Yön kontrolü için kullanışlı" },
-      { name: "Math.clamp (yok ama pattern)", desc: "Değeri [min,max] aralığına sıkıştır", complexity: "O(1)", snippet: "// JS'te Math.clamp yok — elle yaz:\nconst clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));\nclamp(15, 0, 10); // 10\nclamp(-3, 0, 10); //  0" },
+    { label: { tr: "min / max / abs", en: "min / max / abs" }, methods: [
+      { name: "Math.max(a, b, ...)", desc: { tr: "En büyük değer", en: "Maximum value" }, complexity: "O(n)", snippet: "Math.max(1, 5, 3);      // 5\nMath.max(...arr);        // spread ile array\n// ⚠️ Büyük array'de spread stack overflow!\n// Güvenli: arr.reduce((a,b) => Math.max(a,b))" },
+      { name: "Math.min(a, b, ...)", desc: { tr: "En küçük değer", en: "Minimum value" }, complexity: "O(n)", snippet: "Math.min(1, 5, 3);   // 1\nMath.min(...arr);     // spread ile\n// Sonsuz başlangıç: let min = Infinity;" },
+      { name: "Math.abs(x)", desc: { tr: "Mutlak değer", en: "Absolute value" }, complexity: "O(1)", snippet: "Math.abs(-5);  // 5\nMath.abs(5);   // 5\n// İki sayı arası fark: Math.abs(a - b)" },
+      { name: "Math.sign(x)", desc: { tr: "-1 / 0 / 1 döner", en: "Returns -1 / 0 / 1" }, complexity: "O(1)", snippet: "Math.sign(-7); // -1\nMath.sign(0);  //  0\nMath.sign(5);  //  1\n// Yön kontrolü için kullanışlı" },
+      { name: "Math.clamp (yok ama pattern)", desc: { tr: "Değeri [min,max] aralığına sıkıştır", en: "Clamp value to [min,max] range" }, complexity: "O(1)", snippet: "// JS'te Math.clamp yok — elle yaz:\nconst clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));\nclamp(15, 0, 10); // 10\nclamp(-3, 0, 10); //  0" },
     ]},
-    { label: "kuvvet / kök / log", methods: [
-      { name: "Math.pow(x, y)", desc: "x üzeri y (** operatörü de kullanılabilir)", complexity: "O(1)", snippet: "Math.pow(2, 10); // 1024\n2 ** 10;         // 1024 — daha modern" },
-      { name: "Math.sqrt(x)", desc: "Karekök", complexity: "O(1)", snippet: "Math.sqrt(16); // 4\nMath.sqrt(2);  // 1.4142...\n// ⚠️ Math.sqrt(-1) → NaN (kompleks yok)" },
-      { name: "Math.cbrt(x)", desc: "Küp kök", complexity: "O(1)", snippet: "Math.cbrt(27);  // 3\nMath.cbrt(-8);  // -2" },
-      { name: "Math.hypot(a, b)", desc: "√(a²+b²) — Pisagor", complexity: "O(n)", snippet: "Math.hypot(3, 4);    // 5\nMath.hypot(1, 1, 1); // √3 ≈ 1.732\n// 2D mesafe: Math.hypot(x2-x1, y2-y1)" },
-      { name: "Math.log(x)", desc: "Doğal logaritma (ln)", complexity: "O(1)", snippet: "Math.log(Math.E); // 1\nMath.log(1);      // 0\n// log_b(x) = Math.log(x) / Math.log(b)" },
-      { name: "Math.log2(x)", desc: "2 tabanında logaritma", complexity: "O(1)", snippet: "Math.log2(8);  // 3\nMath.log2(16); // 4\n// Bit sayısı: Math.floor(Math.log2(n)) + 1" },
-      { name: "Math.log10(x)", desc: "10 tabanında logaritma", complexity: "O(1)", snippet: "Math.log10(1000); // 3\n// Basamak sayısı: Math.floor(Math.log10(n)) + 1" },
+    { label: { tr: "kuvvet / kök / log", en: "power / root / log" }, methods: [
+      { name: "Math.pow(x, y)", desc: { tr: "x üzeri y", en: "x to the power of y" }, complexity: "O(1)", snippet: "Math.pow(2, 10);  // 1024\n2 ** 10;           // 1024 — aynı şey" },
+      { name: "Math.sqrt(x)", desc: { tr: "Karekök", en: "Square root" }, complexity: "O(1)", snippet: "Math.sqrt(16);  // 4\nMath.sqrt(2);   // 1.414..." },
+      { name: "Math.cbrt(x)", desc: { tr: "Küp kök", en: "Cube root" }, complexity: "O(1)", snippet: "Math.cbrt(27);  // 3\nMath.cbrt(-8);  // -2" },
+      { name: "Math.log(x)", desc: { tr: "Doğal logaritma (ln)", en: "Natural logarithm (ln)" }, complexity: "O(1)", snippet: "Math.log(Math.E);  // 1\nMath.log(10);      // 2.302..." },
+      { name: "Math.log10(x)", desc: { tr: "10 tabanında log", en: "Base 10 logarithm" }, complexity: "O(1)", snippet: "Math.log10(100);  // 2\nMath.log10(1000); // 3" },
+      { name: "Math.log2(x)", desc: { tr: "2 tabanında log", en: "Base 2 logarithm" }, complexity: "O(1)", snippet: "Math.log2(8);   // 3\nMath.log2(1024); // 10" },
+      { name: "Math.exp(x)", desc: { tr: "e^x (Math.E ** x)", en: "e^x (Math.E ** x)" }, complexity: "O(1)" },
     ]},
-    { label: "sabitler", methods: [
-      { name: "Math.PI", desc: "π ≈ 3.14159...", complexity: "", snippet: "Math.PI;          // 3.141592653589793\n// Çevre: 2 * Math.PI * r\n// Alan: Math.PI * r * r" },
-      { name: "Math.E", desc: "e ≈ 2.71828...", complexity: "", snippet: "Math.E;  // 2.718281828459045" },
-      { name: "Math.SQRT2", desc: "√2 ≈ 1.41421...", complexity: "" },
-      { name: "Infinity / -Infinity", desc: "Sonsuz değerler", complexity: "", snippet: "let max = -Infinity; // en büyük arama başlangıcı\nlet min =  Infinity; // en küçük arama başlangıcı\n1 / 0;               // Infinity\nNumber.isFinite(Infinity); // false" },
-      { name: "Number.MAX_SAFE_INTEGER", desc: "2^53 - 1 = 9007199254740991", complexity: "", snippet: "Number.MAX_SAFE_INTEGER; // 9_007_199_254_740_991\nNumber.MIN_SAFE_INTEGER; // -9_007_199_254_740_991\n// Daha büyük: BigInt(n) veya n+'n'" },
-      { name: "Number.MAX_VALUE", desc: "JS'te temsil edilebilen en büyük float", complexity: "" },
-      { name: "Number.EPSILON", desc: "Float hassasiyet sınırı (~2.22e-16)", complexity: "", snippet: "// Float karşılaştırma:\nMath.abs(a - b) < Number.EPSILON\n// 0.1 + 0.2 === 0.3 → false (float bug!)" },
+    { label: { tr: "rastgele / trigonometri", en: "random / trigonometry" }, methods: [
+      { name: "Math.random()", desc: { tr: "[0, 1) rastgele sayı", en: "Random number in [0, 1)" }, complexity: "O(1)", snippet: "Math.random();              // 0.xxx\nMath.floor(Math.random() * n); // 0..n-1\nMath.floor(Math.random() * (max - min + 1)) + min; // min..max" },
+      { name: "Math.sin / cos / tan", desc: { tr: "Trigonometrik fonksiyonlar (radyan!)", en: "Trigonometric functions (radians!)" }, complexity: "O(1)", snippet: "Math.sin(0);            // 0\nMath.sin(Math.PI / 2);  // 1\n// Derece → radyan: deg * Math.PI / 180" },
+      { name: "Math.asin / acos / atan", desc: { tr: "Ters trigonometrik (radyan döner)", en: "Inverse trigonometric (returns radians)" }, complexity: "O(1)" },
+      { name: "Math.atan2(y, x)", desc: { tr: "Açıyı (radyan) döndür", en: "Return angle (radians)" }, complexity: "O(1)", snippet: "// 0,0'dan x,y'ye açı\nMath.atan2(1, 1);  // 0.785 (45°)" },
+      { name: "Math.PI, Math.E, ...", desc: { tr: "Matematik sabitleri", en: "Mathematical constants" }, complexity: "O(1)", snippet: "Math.PI       // 3.14159...\nMath.E        // 2.71828...\nMath.SQRT2    // 1.414..." },
     ]},
-    { label: "random / trigonometri", methods: [
-      { name: "Math.random()", desc: "[0, 1) arası rastgele float", complexity: "O(1)", snippet: "Math.random();                        // 0.0 - 0.999...\nMath.floor(Math.random() * n);        // 0 - n-1\nMath.floor(Math.random() * (b-a)) + a; // a - b-1" },
-      { name: "Math.sin(x) / Math.cos(x)", desc: "Trigonometrik fonksiyonlar (radyan)", complexity: "O(1)", snippet: "Math.sin(Math.PI / 2); // 1\nMath.cos(0);           // 1\n// Derece → radyan: deg * Math.PI / 180" },
-      { name: "Math.atan2(y, x)", desc: "Açı (radyan) — atan'ın 4-quadrant versiyonu", complexity: "O(1)", snippet: "Math.atan2(1, 1);  // π/4 ≈ 0.785 (45°)\nMath.atan2(-1, 1); // -π/4" },
+    { label: { tr: "bit operatörleri", en: "bitwise operators" }, methods: [
+      { name: "& (AND)", desc: { tr: "Her iki bit 1 ise 1", en: "1 if both bits are 1" }, complexity: "O(1)", snippet: "5 & 3;  // 0101 & 0011 = 0001 = 1\n// Çift/tek kontrolü: (n & 1) === 0" },
+      { name: "| (OR)", desc: { tr: "En az biri 1 ise 1", en: "1 if at least one bit is 1" }, complexity: "O(1)", snippet: "5 | 3;  // 0101 | 0011 = 0111 = 7" },
+      { name: "^ (XOR)", desc: { tr: "Sadece biri 1 ise 1", en: "1 if exactly one bit is 1" }, complexity: "O(1)", snippet: "5 ^ 3;  // 0101 ^ 0011 = 0110 = 6\n// Tek kalan eleman: [a,a,b,b,c].reduce((x,y)=>x^y) → c" },
+      { name: "~ (NOT)", desc: { tr: "Bitleri ters çevir", en: "Flip all bits" }, complexity: "O(1)", snippet: "~5;  // -6 (32-bit signed)\n// ~~x = trunc(x)" },
+      { name: "<< (left shift)", desc: { tr: "Sola kaydır = 2^n ile çarp", en: "Left shift = multiply by 2^n" }, complexity: "O(1)", snippet: "5 << 1;  // 10 (5 * 2)\n5 << 2;  // 20 (5 * 4)" },
+      { name: ">> (right shift)", desc: { tr: "Sağa kaydır = 2^n ile böl (sign preserved)", en: "Right shift = divide by 2^n (sign preserved)" }, complexity: "O(1)", snippet: "10 >> 1;  // 5 (10 / 2)\n-10 >> 1;  // -5 (sign preserved)" },
+      { name: ">>> (unsigned right shift)", desc: { tr: "Sağa kaydır (sign bit sıfırlanır)", en: "Right shift (sign bit zeroed)" }, complexity: "O(1)", snippet: "-1 >>> 0;  // 4294967295 (max uint32)\n// unsigned 32-bit değeri almak için" },
     ]},
-    { label: "bit manipülasyonu", methods: [
-      { name: "n & 1", desc: "Tek mi? (0=çift, 1=tek)", complexity: "O(1)", snippet: "5 & 1;  // 1 (tek)\n4 & 1;  // 0 (çift)\n// n % 2 === 0 yerine daha hızlı" },
-      { name: "n >> 1", desc: "2'ye böl (floor), signed right shift", complexity: "O(1)", snippet: "10 >> 1;  // 5\n7 >> 1;   // 3  (floor(7/2))\n// Binary search mid: lo + ((hi-lo) >> 1)" },
-      { name: "n << 1", desc: "2 ile çarp, left shift", complexity: "O(1)", snippet: "3 << 1;  // 6\n1 << 4;  // 16  (2^4)" },
-      { name: "a ^ b (XOR)", desc: "Bit XOR — farklı bitleri 1 yapar", complexity: "O(1)", snippet: "// 'Tek kalan eleman' klasik LeetCode:\n[1,2,1,3,2].reduce((a,b) => a^b); // 3\n\n// Swap (temp olmadan):\na ^= b; b ^= a; a ^= b;\n\n// Aynı mı? a^b === 0" },
-      { name: "a & b (AND)", desc: "Ortak bitler", complexity: "O(1)", snippet: "// 2'nin kuvveti mi?\nconst isPow2 = n => n > 0 && (n & (n-1)) === 0;\nisPow2(8);  // true\nisPow2(6);  // false" },
-      { name: "a | b (OR)", desc: "En az birinde olan bitler", complexity: "O(1)", snippet: "// Flag kombinasyonu:\nconst READ  = 0b001;\nconst WRITE = 0b010;\nconst perm = READ | WRITE; // 0b011 = 3" },
-      { name: "~n", desc: "Bitwise NOT — -(n+1)", complexity: "O(1)", snippet: "~5;   // -6\n~-1;  //  0\n// indexOf ile: if (~arr.indexOf(x)) { found }" },
-      { name: "n.toString(2)", desc: "Binary string'e çevir", complexity: "O(log n)", snippet: "(10).toString(2);  // '1010'\n(255).toString(16); // 'ff'\n// Binary string → number:\nparseInt('1010', 2); // 10" },
-      { name: "popcount (bit sayısı)", desc: "1 olan bitleri say", complexity: "O(log n)", snippet: "// Brian Kernighan algoritması:\nfunction countBits(n) {\n  let count = 0;\n  while (n) { n &= n - 1; count++; }\n  return count;\n}\n// Veya: n.toString(2).split('0').join('').length" },
-    ]},
-    { label: "sayı teorisi / LeetCode", methods: [
-      { name: "GCD (EBOB)", desc: "Öklid algoritması", complexity: "O(log min)", snippet: "function gcd(a, b) {\n  return b === 0 ? a : gcd(b, a % b);\n}\ngcd(12, 8); // 4\n\n// LCM (EKOK):\nconst lcm = (a, b) => (a / gcd(a, b)) * b;" },
-      { name: "modular aritmetik", desc: "Büyük sayılarda overflow önleme", complexity: "O(1)", snippet: "const MOD = 1e9 + 7;\n\n// Toplama:\n(a + b) % MOD\n\n// Çarpma (overflow güvenli):\n((a % MOD) * (b % MOD)) % MOD\n\n// Negatif mod düzeltme:\n((n % m) + m) % m" },
-      { name: "asal sayı kontrolü", desc: "O(√n) primality test", complexity: "O(√n)", snippet: "function isPrime(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++)\n    if (n % i === 0) return false;\n  return true;\n}" },
-      { name: "Sieve of Eratosthenes", desc: "n'e kadar tüm asallar — O(n log log n)", complexity: "O(n log log n)", snippet: "function sieve(n) {\n  const isPrime = new Array(n+1).fill(true);\n  isPrime[0] = isPrime[1] = false;\n  for (let i = 2; i*i <= n; i++)\n    if (isPrime[i])\n      for (let j = i*i; j <= n; j += i)\n        isPrime[j] = false;\n  return isPrime;\n}" },
-      { name: "fast power (üs alma)", desc: "x^n → O(log n) — büyük üsler için", complexity: "O(log n)", snippet: "function fastPow(x, n, mod) {\n  let result = 1n;\n  x = BigInt(x); n = BigInt(n); mod = BigInt(mod);\n  while (n > 0n) {\n    if (n & 1n) result = result * x % mod;\n    x = x * x % mod;\n    n >>= 1n;\n  }\n  return Number(result);\n}" },
-      { name: "dijital kök", desc: "Tekrar tekrar rakam topla → tek basamak", complexity: "O(1)", snippet: "// O(1) formül (9'un özelliği):\nfunction digitalRoot(n) {\n  return n === 0 ? 0 : 1 + (n - 1) % 9;\n}" },
-      { name: "BigInt", desc: "2^53'ten büyük integer işlemleri", complexity: "", snippet: "const big = 9007199254740993n; // n suffix\nBigInt(Number.MAX_SAFE_INTEGER) + 1n;\n\n// ⚠️ BigInt ve Number karıştırılamaz:\n// 1n + 1 → TypeError\n// Number(bigInt) ile çevir" },
+    { label: { tr: "sayı kontrolü / dönüşüm", en: "number check / conversion" }, methods: [
+      { name: "Number.isFinite(x)", desc: { tr: "Sınırlı sayı mı?", en: "Is finite number?" }, complexity: "O(1)", snippet: "Number.isFinite(5);      // true\nNumber.isFinite(Infinity); // false\nNumber.isFinite(NaN);     // false" },
+      { name: "Number.isInteger(x)", desc: { tr: "Tam sayı mı?", en: "Is integer?" }, complexity: "O(1)", snippet: "Number.isInteger(5);   // true\nNumber.isInteger(5.0); // true\nNumber.isInteger(5.1); // false" },
+      { name: "Number.isNaN(x)", desc: { tr: "Gerçekten NaN mı?", en: "Is really NaN?" }, complexity: "O(1)", snippet: "Number.isNaN(NaN);     // true\nNumber.isNaN('hello'); // false\n// global isNaN() coerce eder — güvenli değil!" },
+      { name: "Number.isSafeInteger(x)", desc: { tr: "Güvenli tam sayı aralığında mı?", en: "Is within safe integer range?" }, complexity: "O(1)", snippet: "Number.isSafeInteger(2**53 - 1);  // true\nNumber.isSafeInteger(2**53);      // false" },
+      { name: "parseInt(s, radix)", desc: { tr: "String'i integer'a çevir", en: "Convert string to integer" }, complexity: "O(n)", snippet: "parseInt('42');      // 42\nparseInt('1010', 2); // 10 (binary)\nparseInt('ff', 16);  // 255 (hex)" },
+      { name: "parseFloat(s)", desc: { tr: "String'i float'a çevir", en: "Convert string to float" }, complexity: "O(n)", snippet: "parseFloat('3.14');  // 3.14\nparseFloat('3.14abc'); // 3.14 (stops at non-digit)" },
+      { name: "x.toString(radix)", desc: { tr: "Sayıyı string'e (farklı tabanda)", en: "Number to string (in different base)" }, complexity: "O(log x)", snippet: "(10).toString(2);   // '1010'\n(255).toString(16); // 'ff'" },
+      { name: "BigInt(x)", desc: { tr: "Sınırsız boyutlu integer", en: "Unlimited size integer" }, complexity: "O(n)", snippet: "BigInt(9007199254740993);  // 9007199254740993n\n10n + 20n;  // 30n\n// ⚠️ Number ile karışık işlem yapılmaz!" },
     ]},
   ],
-  code: `// Bit manipülasyonu — Single Number (LeetCode 136)
-// Tüm sayılar çift, sadece biri tek → XOR ile bul
+  code: `// Tek kalan elemanı bul (XOR)
 function singleNumber(nums) {
-  return nums.reduce((acc, n) => acc ^ n, 0);
-  // XOR özelliği: a^a=0, a^0=a, sıra önemli değil
+  return nums.reduce((a, b) => a ^ b);
 }
 
-// Power of Two kontrolü
-function isPowerOfTwo(n) {
-  return n > 0 && (n & (n - 1)) === 0;
-  // 8 = 1000, 7 = 0111 → AND = 0 ✓
-}
-
-// Modular exponentiation
-function myPow(x, n) {
-  if (n < 0) { x = 1 / x; n = -n; }
-  let result = 1;
+// Basamak toplamı
+function digitSum(n) {
+  let sum = 0;
   while (n > 0) {
-    if (n & 1) result *= x;
-    x *= x;
-    n >>= 1;
+    sum += n % 10;
+    n = Math.floor(n / 10);
   }
-  return result;
+  return sum;
 }`,
   question: {
     title: "Reverse Integer",
     difficulty: "medium",
-    text: "32-bit signed integer x'i tersine çevir. Sonuç [-2^31, 2^31-1] dışındaysa 0 döndür.",
-    example: `Input:  x = 123\nOutput: 321\n\nInput:  x = -120\nOutput: -21\n\nInput:  x = 1534236469\nOutput: 0  // overflow`,
-    hint: "her iterasyonda x%10 al, rev = rev*10 + digit. Overflow kontrolü: |rev| > 2^31-1 ise dur",
+    text: { tr: "32-bit signed integer veriliyor. Sayıyı ters çevir. Ters çevrilmiş sayı 32-bit aralığının dışına çıkarsa 0 döndür.", en: "Given a 32-bit signed integer, reverse its digits. If the reversed number overflows 32-bit range, return 0." },
+    example: { tr: `Input:  123\nOutput: 321\n\nInput:  -123\nOutput: -321\n\nInput:  1534236469\nOutput: 0  // overflow!`, en: `Input:  123\nOutput: 321\n\nInput:  -123\nOutput: -321\n\nInput:  1534236469\nOutput: 0  // overflow!` },
+    hint: "modulo 10 ile son basamağı al,Math.trunc(n/10) ile bir basamak kaydır",
     solution: `function reverse(x) {
-  const MAX = 2 ** 31 - 1; // 2147483647
-  const MIN = -(2 ** 31);  // -2147483648
+  const INT_MAX = 2 ** 31 - 1;
+  const INT_MIN = -(2 ** 31);
+  
   let rev = 0;
   while (x !== 0) {
-    const digit = x % 10;
+    const pop = x % 10;
     x = Math.trunc(x / 10);
-    rev = rev * 10 + digit;
-    if (rev > MAX || rev < MIN) return 0;
+    
+    if (rev > INT_MAX / 10 || (rev === INT_MAX / 10 && pop > 7)) return 0;
+    if (rev < INT_MIN / 10 || (rev === INT_MIN / 10 && pop < -8)) return 0;
+    
+    rev = rev * 10 + pop;
   }
   return rev;
 }
-// Time: O(log x)  Space: O(1)`
+// Time: O(log n)  Space: O(1)`
   }
 };
